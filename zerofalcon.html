@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Falcon | AI Security Testing & Red Teaming · Bengaluru</title>
+<meta name="description" content="Zero Falcon is an AI-native cybersecurity firm in Bengaluru. We specialise in AI red teaming, LLM security, agentic AI testing, RAG security, and DPDPA / RBI AI compliance. 25+ years of hands-on expertise.">
+<meta name="keywords" content="AI security India, LLM security testing, AI red teaming Bengaluru, prompt injection testing, agentic AI security, RAG security, DPDPA AI compliance, RBI AI governance, OWASP LLM Top 10, zero falcon">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Zero Falcon | AI Security Testing & Red Teaming">
+<meta property="og:description" content="AI-native security firm. LLM red teaming, agentic AI testing, RAG authorization, and AI compliance. Bengaluru, India.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.zerofalcon.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Zero Falcon","description":"AI-native cybersecurity firm specialising in LLM security and AI red teaming.","url":"https://www.zerofalcon.com","email":"info@zerofalcon.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}}
+</script>
+<style>
+:root{
+  --bg:#07080D; --navy:#0D1117; --card:#0F1623;
+  --border:#1A2535; --cyan:#00C4CC; --cyan-glow:rgba(0,196,204,.12);
+  --silver:#B8C8D8; --muted:#526070; --white:#EEF2F6;
+  --red:#E24B4A; --amber:#F59E0B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--silver);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(7,8,13,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-brand img{height:34px;width:auto}
+.nav-brand-name{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;color:var(--white);letter-spacing:-.01em}
+.nav-brand-name span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .18s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 20px;border:1px solid var(--cyan);color:var(--cyan);border-radius:3px;text-decoration:none;transition:all .18s}
+.nav-cta:hover{background:var(--cyan);color:var(--bg)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 48px 60px;max-width:1100px;margin:0 auto;gap:64px}
+.hero-left{flex:1;min-width:0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:var(--cyan-glow);border:1px solid rgba(0,196,204,.25);padding:5px 14px;border-radius:20px;margin-bottom:28px}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,54px);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--white);margin-bottom:20px}
+h1 em{font-style:normal;color:var(--cyan)}
+.hero-sub{font-size:15.5px;color:var(--muted);max-width:440px;line-height:1.8;margin-bottom:36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:12px 26px;background:var(--cyan);color:var(--bg);border:none;border-radius:3px;cursor:pointer;text-decoration:none;transition:opacity .18s}
+.btn-p:hover{opacity:.85}
+.btn-g{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:12px 26px;background:transparent;color:var(--silver);border:1px solid var(--border);border-radius:3px;text-decoration:none;transition:border-color .18s,color .18s}
+.btn-g:hover{border-color:var(--silver);color:var(--white)}
+.hero-right{width:420px;flex-shrink:0}
+
+/* THREAT MAP SVG */
+.threat-map-wrap{border:1px solid var(--border);border-radius:12px;background:var(--navy);overflow:hidden;padding:4px}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:40px}
+.stat{background:var(--card);padding:18px 14px;text-align:center}
+.stat-n{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--cyan);display:block}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+
+/* DIVIDER */
+.div{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border) 25%,var(--border) 75%,transparent)}
+
+/* SECTION COMMONS */
+.sec{padding:80px 48px;max-width:1100px;margin:0 auto}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--cyan)}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:600;color:var(--white);line-height:1.2;letter-spacing:-.01em;margin-bottom:10px}
+.sec-sub{font-size:14px;color:var(--muted);max-width:500px;line-height:1.75;margin-bottom:44px}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.svc{background:var(--card);padding:28px 24px;transition:background .18s}
+.svc:hover{background:#141E2C}
+.svc-icon{width:40px;height:40px;border-radius:7px;background:var(--cyan-glow);border:1px solid rgba(0,196,204,.2);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.svc-icon svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.6}
+.svc h3{font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:600;color:var(--white);margin-bottom:8px}
+.svc p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.svc-tag{display:inline-block;margin-top:14px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;background:var(--cyan-glow);color:var(--cyan);border:1px solid rgba(0,196,204,.2);border-radius:2px}
+
+/* THREAT GRID */
+.threat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:32px}
+.threat-item{background:var(--card);padding:13px 16px;display:flex;align-items:center;gap:10px;transition:background .15s}
+.threat-item:hover{background:#141E2C}
+.tdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.tc{background:var(--red);box-shadow:0 0 7px var(--red)}
+.th{background:var(--amber);box-shadow:0 0 7px var(--amber)}
+.tm{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.threat-item span{font-size:12.5px;color:var(--silver)}
+
+/* SOLUTIONS */
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.sol{background:var(--card);padding:30px 28px;transition:background .18s}
+.sol:hover{background:#141E2C}
+.sol h3{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--white);margin-bottom:8px}
+.sol p{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.sol-checks{display:flex;flex-direction:column;gap:6px}
+.sol-check{font-size:12px;color:var(--silver);display:flex;gap:8px;line-height:1.5}
+.sol-check::before{content:'→';color:var(--cyan);flex-shrink:0}
+.comp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.comp-tag{font-size:10.5px;padding:3px 9px;border:1px solid var(--border);border-radius:2px;color:var(--muted)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.disc-list{display:flex;flex-direction:column;gap:0;margin-top:28px}
+.disc{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--border)}
+.disc:last-child{border-bottom:none}
+.disc-ico{width:34px;height:34px;flex-shrink:0;border-radius:6px;background:var(--cyan-glow);border:1px solid rgba(0,196,204,.2);display:flex;align-items:center;justify-content:center}
+.disc-ico svg{width:17px;height:17px;stroke:var(--cyan);fill:none;stroke-width:1.6}
+.disc-title{font-size:13.5px;font-weight:600;color:var(--white);margin-bottom:2px}
+.disc-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.pillars{display:flex;flex-direction:column;gap:16px}
+.pillar{padding:20px 22px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.pillar h3{font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--white);margin-bottom:4px}
+.pillar p{font-size:12px;color:var(--muted);line-height:1.65}
+
+/* CTA */
+.cta{text-align:center;padding:90px 48px;background:var(--navy);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cta h2{font-size:clamp(26px,3vw,40px);margin-bottom:12px}
+.cta p{font-size:15px;color:var(--muted);max-width:420px;margin:0 auto 32px;line-height:1.7}
+.cta-link{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:500;color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(0,196,204,.3);padding-bottom:2px;transition:border-color .18s}
+.cta-link:hover{border-color:var(--cyan)}
+.cta-link svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* FOOTER */
+footer{padding:26px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border)}
+.foot-brand{display:flex;align-items:center;gap:9px}
+.foot-brand img{height:26px}
+.foot-brand-name{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--white)}
+.foot-brand-name span{color:var(--cyan)}
+.foot-copy{font-size:11.5px;color:var(--muted)}
+.foot-links{display:flex;gap:18px}
+.foot-links a{font-size:11.5px;color:var(--muted);text-decoration:none;transition:color .15s}
+.foot-links a:hover{color:var(--cyan)}
+
+@media(max-width:860px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  #hero{flex-direction:column;padding:100px 20px 48px;gap:36px;min-height:auto}
+  .hero-right{width:100%}
+  .sec{padding:56px 20px}
+  .svc-grid{grid-template-columns:1fr}
+  .sol-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  footer{padding:20px;flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <img src="zf-emblem.png" alt="Zero Falcon emblem">
+    <span class="nav-brand-name">Zero<span>Falcon</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="mailto:info@zerofalcon.com" class="nav-cta">Contact us</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">AI Security</div>
+    <h1>Defend the AI<br>systems attackers<br><em>go after first</em></h1>
+    <p class="hero-sub">We red team your LLMs, agents, and RAG pipelines — finding what automated scanners miss, then engineering the fixes.</p>
+    <div class="hero-actions">
+      <a href="mailto:info@zerofalcon.com" class="btn-p">Start an engagement</a>
+      <a href="#services" class="btn-g">Our services</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-n">25+</span><div class="stat-l">Years security experience</div></div>
+      <div class="stat"><span class="stat-n">OWASP</span><div class="stat-l">LLM Top 10 aligned</div></div>
+      <div class="stat"><span class="stat-n">DPDPA</span><div class="stat-l">Compliance-ready output</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="threat-map-wrap">
+      <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg" width="100%" aria-hidden="true">
+        <defs>
+          <radialGradient id="hglow" cx="50%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#00C4CC" stop-opacity=".09"/>
+            <stop offset="100%" stop-color="#00C4CC" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="gf"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <rect width="400" height="380" fill="var(--navy)"/>
+        <ellipse cx="200" cy="185" rx="180" ry="160" fill="url(#hglow)"/>
+
+        <!-- Grid -->
+        <g stroke="#1A2535" stroke-width=".5" opacity=".7">
+          <line x1="0" y1="63"  x2="400" y2="63"/>
+          <line x1="0" y1="126" x2="400" y2="126"/>
+          <line x1="0" y1="189" x2="400" y2="189"/>
+          <line x1="0" y1="252" x2="400" y2="252"/>
+          <line x1="0" y1="315" x2="400" y2="315"/>
+          <line x1="80"  y1="0" x2="80"  y2="380"/>
+          <line x1="160" y1="0" x2="160" y2="380"/>
+          <line x1="240" y1="0" x2="240" y2="380"/>
+          <line x1="320" y1="0" x2="320" y2="380"/>
+        </g>
+
+        <!-- Edges dim -->
+        <g stroke="#00C4CC" stroke-width=".8" opacity=".15">
+          <line x1="200" y1="50"  x2="90"  y2="140"/>
+          <line x1="200" y1="50"  x2="310" y2="140"/>
+          <line x1="90"  y1="140" x2="50"  y2="245"/>
+          <line x1="90"  y1="140" x2="160" y2="245"/>
+          <line x1="310" y1="140" x2="245" y2="245"/>
+          <line x1="310" y1="140" x2="360" y2="245"/>
+          <line x1="50"  y1="245" x2="110" y2="340"/>
+          <line x1="160" y1="245" x2="110" y2="340"/>
+          <line x1="245" y1="245" x2="300" y2="340"/>
+          <line x1="360" y1="245" x2="300" y2="340"/>
+        </g>
+
+        <!-- Animated attack paths -->
+        <g stroke="#00C4CC" stroke-width="1.4" filter="url(#gf)">
+          <line x1="200" y1="50" x2="310" y2="140">
+            <animate attributeName="stroke-opacity" values="0.8;0.1;0.8" dur="3s" repeatCount="indefinite"/>
+          </line>
+          <line x1="310" y1="140" x2="245" y2="245">
+            <animate attributeName="stroke-opacity" values="0.1;0.8;0.1" dur="3s" repeatCount="indefinite"/>
+          </line>
+          <line x1="245" y1="245" x2="300" y2="340">
+            <animate attributeName="stroke-opacity" values="0.8;0.1;0.8" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+          </line>
+        </g>
+
+        <!-- Entry node -->
+        <g filter="url(#gf)">
+          <circle cx="200" cy="50" r="10" fill="#00C4CC" opacity=".9">
+            <animate attributeName="r" values="10;13;10" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="200" cy="50" r="16" fill="none" stroke="#00C4CC" stroke-width="1" opacity=".25"/>
+        </g>
+        <text x="200" y="34" text-anchor="middle" font-size="8.5" fill="#00C4CC" font-family="Inter,sans-serif" letter-spacing=".06em">USER / API</text>
+
+        <!-- L1 -->
+        <circle cx="90" cy="140" r="7" fill="var(--navy)" stroke="#00C4CC" stroke-width="1.2" opacity=".7"/>
+        <circle cx="310" cy="140" r="7" fill="var(--navy)" stroke="#00C4CC" stroke-width="1.2" opacity=".7"/>
+        <text x="60"  y="133" font-size="8" fill="#526070" font-family="Inter,sans-serif">LLM</text>
+        <text x="318" y="133" font-size="8" fill="#526070" font-family="Inter,sans-serif">AGENT</text>
+
+        <!-- L2 threats -->
+        <circle cx="50"  cy="245" r="7" fill="#E24B4A" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2s" begin=".3s" repeatCount="indefinite"/></circle>
+        <circle cx="160" cy="245" r="7" fill="#F59E0B" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2s" begin=".8s" repeatCount="indefinite"/></circle>
+        <circle cx="245" cy="245" r="7" fill="#E24B4A" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2s" begin="0s" repeatCount="indefinite"/></circle>
+        <circle cx="360" cy="245" r="7" fill="#F59E0B" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="2s" begin="1.2s" repeatCount="indefinite"/></circle>
+        <text x="50"  y="233" text-anchor="middle" font-size="7.5" fill="#E24B4A" font-family="Inter,sans-serif">INJECT</text>
+        <text x="160" y="233" text-anchor="middle" font-size="7.5" fill="#F59E0B" font-family="Inter,sans-serif">RAG LEAK</text>
+        <text x="245" y="233" text-anchor="middle" font-size="7.5" fill="#E24B4A" font-family="Inter,sans-serif">TOOL ABUSE</text>
+        <text x="360" y="233" text-anchor="middle" font-size="7.5" fill="#F59E0B" font-family="Inter,sans-serif">EXFIL</text>
+
+        <!-- L3 impact -->
+        <circle cx="110" cy="340" r="8" fill="var(--navy)" stroke="#E24B4A" stroke-width="1.2"/>
+        <circle cx="300" cy="340" r="8" fill="var(--navy)" stroke="#E24B4A" stroke-width="1.2"/>
+        <text x="110" y="360" text-anchor="middle" font-size="7.5" fill="#E24B4A" font-family="Inter,sans-serif">DATA BREACH</text>
+        <text x="300" y="360" text-anchor="middle" font-size="7.5" fill="#E24B4A" font-family="Inter,sans-serif">PRIV ESCALATION</text>
+
+        <!-- Legend -->
+        <circle cx="14" cy="373" r="3.5" fill="#E24B4A"/>
+        <text x="22" y="377" font-size="7.5" fill="#526070" font-family="Inter,sans-serif">Critical</text>
+        <circle cx="60" cy="373" r="3.5" fill="#F59E0B"/>
+        <text x="68" y="377" font-size="7.5" fill="#526070" font-family="Inter,sans-serif">High</text>
+        <circle cx="100" cy="373" r="3.5" fill="#00C4CC"/>
+        <text x="108" y="377" font-size="7.5" fill="#526070" font-family="Inter,sans-serif">Attack path</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- SERVICES -->
+<section id="services" class="sec">
+  <div class="sec-label">Services</div>
+  <h2>What we do</h2>
+  <p class="sec-sub">Three focused engagements — designed around the AI attack surface, not repurposed from traditional security playbooks.</p>
+
+  <div class="svc-grid">
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <h3>AI Security Readiness Assessment</h3>
+      <p>Architecture review, business-specific threat modelling, prompt injection testing, RAG authorization, agent permission audit, shadow API discovery, and a compliance-ready evidence pack. Ten deliverables in one engagement.</p>
+      <span class="svc-tag">Flagship</span>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>AI Guardrail Design</h3>
+      <p>We design five-layer controls across input validation, retrieval authorization, agent permissions, output filtering, and monitoring — then deliver developer-ready implementation guidance your team can build from directly.</p>
+      <span class="svc-tag">Design engagement</span>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>AI Product Security Retainer</h3>
+      <p>Continuous coverage as your AI product evolves — quarterly feature reviews, prompt injection retesting after model changes, RAG leakage retesting, and a monthly executive risk update.</p>
+      <span class="svc-tag">Ongoing</span>
+    </div>
+  </div>
+
+  <!-- Threat surface -->
+  <div style="margin-top:48px">
+    <div class="sec-label" style="margin-bottom:16px">AI attack surface we cover</div>
+    <div class="threat-grid">
+      <div class="threat-item"><span class="tdot tc"></span><span>Prompt injection</span></div>
+      <div class="threat-item"><span class="tdot tc"></span><span>Indirect injection via RAG</span></div>
+      <div class="threat-item"><span class="tdot tc"></span><span>Goal hijacking</span></div>
+      <div class="threat-item"><span class="tdot tc"></span><span>Agentic privilege escalation</span></div>
+      <div class="threat-item"><span class="tdot th"></span><span>Cross-tenant data leakage</span></div>
+      <div class="threat-item"><span class="tdot th"></span><span>RAG authorization bypass</span></div>
+      <div class="threat-item"><span class="tdot th"></span><span>System-prompt extraction</span></div>
+      <div class="threat-item"><span class="tdot th"></span><span>Approval-gate bypass</span></div>
+      <div class="threat-item"><span class="tdot tm"></span><span>Tool misuse and parameter tampering</span></div>
+      <div class="threat-item"><span class="tdot tm"></span><span>Shadow AI API exposure</span></div>
+      <div class="threat-item"><span class="tdot tm"></span><span>Training data poisoning</span></div>
+      <div class="threat-item"><span class="tdot tm"></span><span>Model supply chain compromise</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- SOLUTIONS -->
+<section id="solutions" class="sec">
+  <div class="sec-label">Solutions</div>
+  <h2>Built for your context</h2>
+  <p class="sec-sub">Every engagement is scoped to your product, your data, and your regulatory environment — not a generic checklist.</p>
+
+  <div class="sol-grid">
+    <div class="sol">
+      <h3>SaaS teams adding AI features</h3>
+      <p>Enterprise buyers are asking hard security questions in procurement. We test your AI feature and prepare the evidence pack your sales team needs.</p>
+      <div class="sol-checks">
+        <div class="sol-check">Scoped AI feature assessment — injection, tool misuse, tenant isolation</div>
+        <div class="sol-check">Answers to enterprise security questionnaires</div>
+        <div class="sol-check">SOC 2 and ISO readiness evidence support</div>
+      </div>
+    </div>
+    <div class="sol">
+      <h3>Agentic AI deployments</h3>
+      <p>AI agents with tool access and autonomous decision chains are the least-tested attack surface in enterprise technology. We specialise in adversarial testing of agentic systems end to end.</p>
+      <div class="sol-checks">
+        <div class="sol-check">Full agent architecture mapping before testing</div>
+        <div class="sol-check">Privilege escalation, approval-gate bypass, tool misuse</div>
+        <div class="sol-check">Least-privilege and allowlist design recommendations</div>
+      </div>
+    </div>
+    <div class="sol">
+      <h3>AI compliance and regulatory readiness</h3>
+      <p>EU AI Act is enforceable. DPDPA is active. RBI and SEBI are issuing AI governance guidance. We prepare compliance documentation your auditors can file.</p>
+      <div class="sol-checks">
+        <div class="sol-check">DPDPA 2023 and EU AI Act documentation</div>
+        <div class="sol-check">RBI and SEBI AI governance alignment evidence</div>
+        <div class="sol-check">Board-ready executive risk summary</div>
+      </div>
+      <div class="comp-tags">
+        <span class="comp-tag">OWASP LLM Top 10</span><span class="comp-tag">NIST AI RMF</span>
+        <span class="comp-tag">EU AI Act</span><span class="comp-tag">DPDPA 2023</span>
+        <span class="comp-tag">RBI AI governance</span><span class="comp-tag">SEBI</span>
+      </div>
+    </div>
+    <div class="sol">
+      <h3>Sector-specific packs</h3>
+      <p>Threat models built for your industry's specific data, roles, and regulations.</p>
+      <div class="sol-checks">
+        <div class="sol-check"><strong style="color:var(--silver)">Fintech / BFSI</strong> — financial data leakage, fraud model manipulation</div>
+        <div class="sol-check"><strong style="color:var(--silver)">HR tech</strong> — candidate data privacy, cross-tenant exposure</div>
+        <div class="sol-check"><strong style="color:var(--silver)">Healthcare</strong> — PHI protection, clinical response guardrails</div>
+        <div class="sol-check"><strong style="color:var(--silver)">Enterprise SaaS</strong> — tenant isolation, shadow API discovery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="about-grid">
+    <div>
+      <div class="sec-label">About us</div>
+      <h2>Practitioners.<br>Not platforms.</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:0">A specialist AI security team based in Bengaluru. 25+ years of hands-on experience across four disciplines. Every engagement is led by people who have done this work — not managed it from a distance.</p>
+      <div class="disc-list">
+        <div class="disc">
+          <div class="disc-ico"><svg viewBox="0 0 24 24"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5zM20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5zM3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5zM14 3.5C14 2.67 14.67 2 15.5 2S17 2.67 17 3.5V5h-1.5C14.67 5 14 4.33 14 3.5z"/><path d="M10 9.5c0 .83-.67 1.5-1.5 1.5h-5C2.67 11 2 10.33 2 9.5S2.67 8 3.5 8H5V9.5C5 10.33 5.67 11 6.5 11"/></svg></div>
+          <div><div class="disc-title">Penetration testing &amp; red team</div><div class="disc-desc">Adversarial testing across network, application, and AI surfaces — thinking like attackers for over two decades.</div></div>
+        </div>
+        <div class="disc">
+          <div class="disc-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><div class="disc-title">SOC &amp; incident response</div><div class="disc-desc">We know what defenders see. Every finding is actionable by the teams responding to real incidents.</div></div>
+        </div>
+        <div class="disc">
+          <div class="disc-ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div><div class="disc-title">Application security</div><div class="disc-desc">Deep AppSec experience — we test the full integration stack, not just the AI endpoint in isolation.</div></div>
+        </div>
+        <div class="disc">
+          <div class="disc-ico"><svg viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"/></svg></div>
+          <div><div class="disc-title">AI &amp; ML systems</div><div class="disc-desc">We understand how LLMs reason, how agents are built, and how RAG pipelines fail under adversarial pressure.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Independent perspective</h3>
+        <p>No financial interest in the AI products our clients deploy. Our only goal is finding what could go wrong — and fixing it.</p>
+      </div>
+      <div class="pillar">
+        <h3>India-first expertise</h3>
+        <p>Based in Bengaluru. Deep knowledge of DPDPA, RBI, and SEBI AI governance — and the deployments happening across Indian enterprise right now.</p>
+      </div>
+      <div class="pillar">
+        <h3>Accountable output</h3>
+        <p>Every report is signed by practitioners. Regulators cannot subpoena an AI model — our findings carry human accountability.</p>
+      </div>
+      <div class="pillar">
+        <h3>Openly published methodology</h3>
+        <p>We publish how we work. Clients deserve to know what they are getting before they engage. Our six-phase methodology is available on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- CTA -->
+<div class="cta" id="contact">
+  <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 22px;display:block" aria-hidden="true">
+    <rect width="52" height="52" rx="10" fill="#00C4CC" fill-opacity=".08"/><rect x=".5" y=".5" width="51" height="51" rx="9.5" stroke="#00C4CC" stroke-opacity=".25"/>
+    <path d="M18 24v-5a8 8 0 0 1 16 0v5" stroke="#00C4CC" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="13" y="24" width="26" height="16" rx="3.5" stroke="#00C4CC" stroke-width="1.7"/>
+    <circle cx="26" cy="32" r="2.2" fill="#00C4CC"/>
+  </svg>
+  <h2>Ready to secure your AI?</h2>
+  <p>Book a free 30-minute call. We'll identify your top three AI risk areas — no commitment, no sales pitch.</p>
+  <a href="mailto:info@zerofalcon.com" class="cta-link">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    info@zerofalcon.com
+  </a>
+  <p style="margin-top:14px;font-size:12.5px;color:var(--muted)">Bengaluru, Karnataka, India</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    <img src="zf-emblem.png" alt="Zero Falcon">
+    <span class="foot-brand-name">Zero<span>Falcon</span></span>
+  </div>
+  <div class="foot-copy">© 2026 Zero Falcon. All rights reserved.</div>
+  <div class="foot-links">
+    <a href="#services">Services</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#about">About</a>
+    <a href="mailto:info@zerofalcon.com">info@zerofalcon.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
